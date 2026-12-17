@@ -82,7 +82,8 @@ def test_generate_predictions_shapes():
     # 3. Assertions
     # Check that y_pred has the same number of rows as X_new
     assert len(y_pred) == 2
-    # Check that y_prob is 2D and has 2 columns (one for class 0, one for class 1)
+    # Check that y_prob is 2D and has 2 columns (one for class 0, one for
+    # class 1)
     assert y_prob.ndim == 2
     assert y_prob.shape[1] == 2
     # Check that probabilities sum to approximately 1
