@@ -1,7 +1,7 @@
-mode: lab
+mode: cw
 
 active:
-  supervised_target_variable: "built_age"
+  supervised_target_variable: "driver_injured"
 
 lab:
   supervised_target_variable: "built_age"
