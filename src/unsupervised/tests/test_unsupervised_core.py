@@ -6,7 +6,8 @@ from sklearn.cluster import KMeans
 from scipy.cluster.hierarchy import linkage
 from sklearn.preprocessing import StandardScaler
 from src.unsupervised.unsupervised_core import (
-    scale_data, run_kmeans, compute_linkage, plot_cluster_scatter, get_cluster_labels,
+    scale_data, run_kmeans, compute_linkage,
+    plot_cluster_scatter, get_cluster_labels,
     project_pca)
 
 
@@ -53,7 +54,8 @@ def test_scale_data_integrity():
     assert list(scaled_df.columns) == ['A', 'B']
     # 3. Check math (Mean should be 0, Std should be 1)
     assert scaled_df['A'].mean() == pytest.approx(0)
-    assert scaled_df['A'].std() == pytest.approx(1.225, rel=1e-2)  # Note: Std depends on ddof
+    assert scaled_df['A'].std() == pytest.approx(
+        1.225, rel=1e-2)  # Note: Std depends on ddof
     # 4. Check index preservation
     assert all(scaled_df.index == df.index)
 
@@ -75,8 +77,10 @@ def test_compute_linkage_shape():
     Z = compute_linkage(data)
     # In SciPy linkage, for N samples, the matrix Z has shape (N-1, 4)
     assert Z.shape == (3, 4)
-    # The first two points (0 and 1) should be merged first because they are closest
-    # Z[0, 0] and Z[0, 1] are the indices of the elements merged in the first step
+    # The first two points (0 and 1) should be merged first because they are
+    # closest
+    # Z[0, 0] and Z[0, 1] are the indices of the elements merged in the first
+    # step
     assert int(Z[0, 0]) == 0
     assert int(Z[0, 1]) == 1
 
